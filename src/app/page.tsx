@@ -1,69 +1,40 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Layers } from "@/components/sections/Layers";
+import { Work } from "@/components/sections/Work";
+import { Approach } from "@/components/sections/Approach";
+import { Experience } from "@/components/sections/Experience";
+import { Certificates } from "@/components/sections/Certificates";
+import { Contact } from "@/components/sections/Contact";
+import { person } from "@/content/profile";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  jobTitle: person.title,
+  email: `mailto:${person.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
+  sameAs: [person.links.linkedin, person.links.github],
+  knowsAbout: ["Next.js", "React", "TypeScript", "Node.js", "NestJS", "Apache Kafka", "PostgreSQL", "Redis"],
+};
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <About />
+        <Layers />
+        <Work />
+        <Approach />
+        <Experience />
+        <Certificates />
+        <Contact />
       </main>
-    </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </>
   );
 }

@@ -1,0 +1,116 @@
+.gallery {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-inline: var(--gutter);
+  padding-bottom: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  perspective: 1600px;
+}
+
+.track:focus-visible {
+  outline-offset: -4px;
+}
+
+.frame {
+  flex: none;
+  scroll-snap-align: start;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+}
+
+.frame figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.frame figcaption {
+  max-width: 34rem;
+  font-size: var(--fs-small);
+  color: var(--c-on-light-muted);
+}
+
+.browser {
+  width: 86vw;
+}
+
+.phone {
+  width: 46vw;
+}
+
+.device {
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(14 14 16 / 0.08),
+    0 60px 100px -50px rgb(14 14 16 / 0.55);
+}
+
+.browser .device {
+  border-radius: 18px;
+}
+
+.phone .device {
+  padding: 7px;
+  border-radius: 36px;
+  background: var(--c-ink);
+}
+
+.phone .device img {
+  border-radius: 29px;
+}
+
+.bar {
+  display: flex;
+  gap: 6px;
+  padding: 11px 14px;
+  background: #f1efec;
+  border-bottom: 1px solid rgb(14 14 16 / 0.08);
+}
+
+.bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(14 14 16 / 0.16);
+}
+
+.device img {
+  width: 100%;
+  height: auto;
+}
+
+/* Pinned mode: the track is driven by scroll, so native scrolling is off. */
+.isPinned .track {
+  overflow: visible;
+  scroll-snap-type: none;
+  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  padding-right: 18vw;
+}
+
+.isPinned .browser {
+  width: min(62vw, 980px);
+}
+
+.isPinned .phone {
+  width: min(19vw, 300px);
+}
+
+@media (min-width: 961px) {
+  .browser {
+    width: min(62vw, 980px);
+  }
+  .phone {
+    width: min(19vw, 300px);
+  }
+}
