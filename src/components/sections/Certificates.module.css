@@ -144,8 +144,13 @@
   color: var(--c-brass);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .date {
   margin-left: auto;
+  white-space: nowrap;
   font-size: var(--fs-tiny);
   color: var(--c-on-dark-muted);
   font-variant-numeric: tabular-nums;
@@ -165,7 +170,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 1rem;
   margin-top: 1.25rem;
 }
 
@@ -181,6 +186,147 @@
   flex: none;
   color: var(--c-crimson);
   transform: translateY(2px);
+}
+
+.courseBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.courseName {
+  font-weight: 500;
+}
+
+.courseFacts {
+  font-size: var(--fs-tiny);
+  color: var(--c-on-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.courseActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Small pill actions: View opens the certificate, Verify goes to the issuer */
+.action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgb(242 241 238 / 0.24);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-on-dark);
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover {
+    border-color: var(--c-brass);
+    background: rgb(208 171 110 / 0.1);
+    color: var(--c-brass);
+  }
+}
+
+/* ---------- Recognition from MI Technologies ---------- */
+.award {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-bottom: clamp(1rem, 2vw, 1.75rem);
+  padding: clamp(1.1rem, 2.5vw, 2rem);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgb(140 34 53 / 0.45), transparent 70%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 45%),
+    var(--c-panel);
+  box-shadow:
+    0 0 0 1px rgb(208 171 110 / 0.35),
+    0 40px 80px -40px rgb(0 0 0 / 0.9);
+}
+
+.awardThumb {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.8);
+}
+
+.awardThumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 500ms var(--ease-out);
+}
+
+.awardZoom {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgb(7 7 8 / 0.82);
+  color: var(--c-on-dark);
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .awardThumb:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.awardKind {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--c-brass);
+}
+
+.awardTitle {
+  margin-top: 0.6rem;
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.3rem);
+  font-weight: 800;
+  font-stretch: 108%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.citation {
+  margin: clamp(1.1rem, 2vw, 1.6rem) 0 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--c-crimson);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  max-width: 34rem;
+}
+
+.signed {
+  margin-top: 1rem;
+  font-size: var(--fs-small);
+  color: var(--c-on-dark-muted);
 }
 
 .foot {
@@ -221,6 +367,9 @@
     justify-self: start;
   }
   .cards {
+    grid-template-columns: 1fr;
+  }
+  .award {
     grid-template-columns: 1fr;
   }
   .inner {

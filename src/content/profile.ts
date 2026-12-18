@@ -403,6 +403,7 @@ export const experience: Role[] = [
       "Next.js, React and TypeScript apps",
       "Node.js + NestJS microservices over Kafka",
       "Docker on Google Cloud, features shipped end to end",
+      "Certificate of Appreciation from the Managing Director and CTO",
     ],
   },
   {
@@ -432,37 +433,119 @@ export const education = [
   { title: "BA in Psychology", org: "Helwan University", year: "2021" },
 ];
 
+export type CertificateImage = { src: string; width: number; height: number; alt: string };
+
+export type Course = {
+  name: string;
+  /** ISO date, shown with Intl */
+  completed?: string;
+  duration?: string;
+  image?: CertificateImage;
+  /** Code printed on the certificate, checkable with the issuer */
+  code?: string;
+  /** Public verification page */
+  verifyUrl?: string;
+};
+
 export type Certificate = {
   id: string;
   issuer: string;
+  /** Platform the certificate came through, when it differs from the issuer */
+  via?: string;
   mark: string;
   date?: string;
-  courses: string[];
+  courses: Course[];
 };
 
-/** From the CV. Swap in real certificate images and verification links later. */
+/** Every detail below is copied from the certificates Marina supplied. */
 export const certificates: Certificate[] = [
   {
     id: "iti",
     issuer: "Information Technology Institute",
+    via: "Mahara-Tech",
     mark: "ITI",
     date: "March 2026",
-    courses: ["React JS", "TypeScript", "Node.js: RESTful services with Express and MongoDB"],
+    courses: [
+      {
+        name: "React JS",
+        completed: "2026-03-19",
+        duration: "6 h 25 min",
+        code: "GGX9VCD6Rv",
+        image: {
+          src: "/images/certificates/iti-react.webp",
+          width: 1030,
+          height: 722,
+          alt: "ITI Mahara-Tech certificate of completion for React JS, awarded to Marina Lamey, 19 March 2026",
+        },
+      },
+      {
+        name: "TypeScript Fundamentals",
+        completed: "2026-03-18",
+        duration: "2 h 8 min",
+        code: "xBhIgJ6BVf",
+        image: {
+          src: "/images/certificates/iti-typescript.webp",
+          width: 1027,
+          height: 722,
+          alt: "ITI Mahara-Tech certificate of completion for TypeScript Fundamentals, awarded to Marina Lamey, 18 March 2026",
+        },
+      },
+      {
+        name: "The Complete Node.js Course: RESTful web services with Node.js, Express and MongoDB",
+        completed: "2026-03-23",
+        duration: "8 h 5 min",
+        code: "reyCMbFpTP",
+        image: {
+          src: "/images/certificates/iti-nodejs.webp",
+          width: 1061,
+          height: 752,
+          alt: "ITI Mahara-Tech certificate of completion for The Complete Node.js Course, awarded to Marina Lamey, 23 March 2026",
+        },
+      },
+    ],
   },
   {
     id: "ibm",
     issuer: "IBM SkillsBuild",
+    via: "Credly",
     mark: "IBM",
     date: "March 2026",
-    courses: ["Web Development Fundamentals"],
+    courses: [
+      {
+        name: "Web Development Fundamentals",
+        completed: "2026-03-26",
+        verifyUrl: "https://www.credly.com/badges/3d7f2ce6-f9aa-4d81-bda1-3495773d8a92",
+        image: {
+          src: "/images/certificates/ibm-web-development.png",
+          width: 1876,
+          height: 705,
+          alt: "IBM SkillsBuild Web Development Fundamentals badge on Credly, issued to Marina Lamey on 26 March 2026",
+        },
+      },
+    ],
   },
   {
     id: "udacity",
     issuer: "Udacity",
     mark: "U",
-    courses: ["Browser Rendering Optimization", "Designing RESTful APIs", "Relational Databases"],
+    courses: [{ name: "Browser Rendering Optimization" }, { name: "Designing RESTful APIs" }, { name: "Relational Databases" }],
   },
 ];
+
+/** Award from Marina's current employer, from the certificate she supplied. */
+export const recognition = {
+  title: "Certificate of Appreciation",
+  org: "MI Technologies",
+  citation:
+    "For outstanding dedication and valuable contributions to the successful completion of key initiatives.",
+  signedBy: "Signed by the Managing Director and the Chief Technology Officer.",
+  image: {
+    src: "/images/certificates/mi-appreciation.png",
+    width: 790,
+    height: 610,
+    alt: "MI Technologies Certificate of Appreciation awarded to Marina Lamey for outstanding dedication and valuable contributions to the successful completion of key initiatives",
+  } satisfies CertificateImage,
+};
 
 export const nav = [
   { id: "about", label: "About" },
