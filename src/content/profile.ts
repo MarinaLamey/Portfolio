@@ -247,7 +247,10 @@ export const caseStudies: CaseStudy[] = [
       "Vercel Functions",
       "TMDB API",
     ],
-    links: [{ label: "Code on GitHub", href: "https://github.com/MarinaLamey/NegmCinemaProject" }],
+    links: [
+      { label: "Open the live app", href: "https://negm-cinema-project.vercel.app" },
+      { label: "Code on GitHub", href: "https://github.com/MarinaLamey/NegmCinemaProject" },
+    ],
     metrics: [
       { value: "154", label: "Seats in the 3D cinema" },
       { value: "8", label: "Pages, each loaded on demand" },
