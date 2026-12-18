@@ -2,6 +2,7 @@ import { person } from "@/content/profile";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { RevealHeading } from "@/components/ui/RevealHeading";
+import { CopyEmail } from "./CopyEmail";
 import styles from "./Contact.module.css";
 
 export function Contact() {
@@ -17,14 +18,17 @@ export function Contact() {
           <p className={styles.lede}>
             I&rsquo;m interested in senior full-stack and frontend roles. The fastest way to reach me is email.
           </p>
-          <Magnetic strength={0.18}>
-            <a className={styles.email} href={`mailto:${person.email}`}>
-              <span>{person.email}</span>
-              <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true">
-                <path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              </svg>
-            </a>
-          </Magnetic>
+          <div className={styles.emailGroup}>
+            <Magnetic strength={0.18}>
+              <a className={styles.email} href={`mailto:${person.email}`}>
+                <span>{person.email}</span>
+                <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true">
+                  <path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                </svg>
+              </a>
+            </Magnetic>
+            <CopyEmail email={person.email} />
+          </div>
         </div>
 
         <div className={styles.actions}>

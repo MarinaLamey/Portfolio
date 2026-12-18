@@ -10,8 +10,19 @@ export type Todo = { kind: "todo"; note: string };
 export const todo = (note: string): Todo => ({ kind: "todo", note });
 export type Text = string | Todo;
 
+/**
+ * The site's own address, used for canonical links, the sitemap and social previews.
+ * NEXT_PUBLIC_SITE_URL wins (set it when a custom domain is added); on Vercel the
+ * production domain is filled in automatically; locally it falls back to localhost.
+ */
+function siteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
 export const site = {
-  url: "https://marina-lamey.vercel.app", // replace with the real domain after the first deploy
+  url: siteUrl(),
   locale: "en",
 };
 
