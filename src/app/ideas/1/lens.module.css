@@ -1,0 +1,275 @@
+.scroll {
+  --h: 116svh;
+  --w: calc(var(--h) * 0.8);
+  --top: 2svh;
+  --left: calc(100vw - var(--w) + 1px);
+  /* Centre and radius of the lens, measured on the 900 by 1125 photo */
+  --cx: calc(var(--left) + var(--w) * 0.5795);
+  --cy: calc(var(--top) + var(--h) * 0.2705);
+  --r: calc(var(--w) * 0.0605);
+  position: relative;
+  height: 360svh;
+  background: #16050a;
+  color: #fff;
+  view-timeline: --dive block;
+}
+
+.stage {
+  --mx: 0;
+  --my: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--cx) var(--cy);
+}
+
+/* Shade at the bottom, so the text reads over the blazer */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(22 2 6 / 0.8));
+  pointer-events: none;
+}
+
+.wall {
+  position: absolute;
+  inset: -4%;
+  background:
+    radial-gradient(60vw 80vh at calc(62% + var(--mx) * 12%) calc(38% + var(--my) * 10%), #b1121f, transparent 70%),
+    linear-gradient(100deg, #3c040a, #79060f 45%, #5a040b);
+}
+
+/* First name behind, surname in front: two sheets of depth around one person. */
+.name {
+  position: absolute;
+  font-weight: 600;
+  line-height: 0.74;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.behind {
+  top: 16svh;
+  left: 2.2vw;
+  font-size: min(20.6vw, 37svh);
+  color: #f6ded0;
+  transform: translate3d(calc(var(--mx) * -14px), calc(var(--my) * -8px), 0);
+}
+
+.front {
+  z-index: 1;
+  bottom: 9svh;
+  right: 2.5vw;
+  font-size: min(21vw, 40svh);
+  color: #fff;
+  transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 14px), 0);
+}
+
+.portrait {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--w);
+  height: var(--h);
+  max-width: none;
+  filter: drop-shadow(-30px 20px 50px rgb(20 0 4 / 0.55));
+}
+
+.copy {
+  position: absolute;
+  left: clamp(1.25rem, 3vw, 2.75rem);
+  bottom: clamp(1.5rem, 5svh, 3rem);
+  max-width: 22rem;
+}
+
+.copy h1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.copy p {
+  margin-top: 0.3rem;
+  font-size: clamp(1.4rem, 1.1rem + 0.9vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.look {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  margin-top: 1.4rem;
+  padding: 0 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #3c040a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- What is seen through the lens ---------- */
+.inside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f7ded6;
+  color: #24060b;
+  clip-path: circle(var(--r) at var(--cx) var(--cy));
+  opacity: 0;
+}
+
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 6rem);
+  padding-left: clamp(1.25rem, 3vw, 2.75rem);
+  perspective: 1500px;
+}
+
+.view h2 {
+  font-size: clamp(2rem, 1rem + 3.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.view img {
+  width: 116%;
+  max-width: none;
+  border-radius: 14px;
+  box-shadow: 0 50px 90px -30px rgb(60 4 10 / 0.5);
+  transform: rotateY(calc(-16deg + var(--mx) * 7deg)) rotateX(calc(5deg - var(--my) * 5deg));
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.anchor {
+  position: absolute;
+  bottom: 0;
+  height: 100svh;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .scroll {
+    --h: min(92svh, 170vw);
+    --top: 9svh;
+    --left: calc(50vw - var(--w) * 0.5);
+  }
+  .behind {
+    top: 8svh;
+    font-size: 31vw;
+  }
+  .front {
+    bottom: 31svh;
+    font-size: 31vw;
+  }
+  .copy {
+    right: clamp(1.25rem, 3vw, 2.75rem);
+  }
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 1.25rem;
+  }
+  .view img {
+    width: 120%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The photo and the circle grow from the same point by the same factor,
+       so they stay locked together. */
+    .scene {
+      animation: dive cubic-bezier(0.6, 0, 0.85, 0.35) both;
+      animation-timeline: --dive;
+      animation-range: contain 4% contain 78%;
+    }
+    .inside {
+      animation:
+        lens-open cubic-bezier(0.6, 0, 0.85, 0.35) both,
+        lens-light linear both;
+      animation-timeline: --dive, --dive;
+      animation-range:
+        contain 4% contain 78%,
+        contain 6% contain 34%;
+    }
+    .view {
+      animation: settle ease-out both;
+      animation-timeline: --dive;
+      animation-range: contain 45% contain 88%;
+    }
+    .copy {
+      animation: leave linear both;
+      animation-timeline: --dive;
+      animation-range: contain 3% contain 18%;
+    }
+  }
+}
+
+@keyframes dive {
+  to {
+    transform: scale(27);
+  }
+}
+
+@keyframes lens-open {
+  to {
+    clip-path: circle(calc(var(--r) * 27) at var(--cx) var(--cy));
+  }
+}
+
+@keyframes lens-light {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(0.55);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+    height: auto;
+  }
+  .scene {
+    position: relative;
+    inset: auto;
+    height: 100svh;
+    overflow: clip;
+  }
+  .copy {
+    top: 70svh;
+    bottom: auto;
+  }
+  .inside {
+    position: relative;
+    min-height: 100svh;
+    clip-path: none;
+    opacity: 1;
+    overflow: clip;
+  }
+}
