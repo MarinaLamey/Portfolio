@@ -13,7 +13,7 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#171113", color: "#EDE9E3" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#000", color: "#f4f4f2" }}>
         <div
           style={{
             flex: 1,
@@ -21,17 +21,17 @@ export default async function OpengraphImage() {
             flexDirection: "column",
             justifyContent: "space-between",
             padding: "64px 56px 64px 72px",
-            background: "linear-gradient(135deg, #171113 0%, #3A0F17 100%)",
+            background: "linear-gradient(135deg, #000000 0%, #000000 100%)",
           }}
         >
-          <div style={{ display: "flex", fontSize: 26, color: "#B08D57", fontWeight: 600 }}>{person.title}</div>
+          <div style={{ display: "flex", fontSize: 26, color: "#f0283c", fontWeight: 600 }}>{person.title}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 76, lineHeight: 1.02, fontWeight: 600, letterSpacing: -2 }}>{person.name}</div>
-            <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "rgba(237,233,227,0.78)", maxWidth: 620 }}>
+            <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "rgba(244,244,242,0.78)", maxWidth: 620 }}>
               Web products with React, Next.js and Node.js, and the services, data and caching behind them.
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 24, color: "rgba(237,233,227,0.7)" }}>
+          <div style={{ display: "flex", fontSize: 24, color: "rgba(244,244,242,0.7)" }}>
             Next.js, NestJS, Kafka, PostgreSQL
           </div>
         </div>

@@ -1,6 +1,6 @@
 # Marina Lamey Gendey — portfolio
 
-Personal portfolio built with Next.js 16 (App Router), TypeScript, CSS Modules and GSAP.
+Personal portfolio built with Next.js 16 (App Router), TypeScript and CSS Modules.
 
 ## Run it locally
 
@@ -22,30 +22,26 @@ npm run build      # production build
 | What | Where |
 | --- | --- |
 | All text, links, projects and experience | `src/content/profile.ts` (the only file to edit for content) |
-| Design tokens (colours, type scale, spacing, easing) | `src/app/globals.css` |
-| Sections | `src/components/sections/` |
-| Header and mobile menu | `src/components/layout/SiteHeader.tsx` |
-| GSAP setup (plugins registered once) | `src/lib/gsap.ts` |
-| SEO: metadata, share image, icons, robots, sitemap | `src/app/layout.tsx`, `opengraph-image.tsx`, `icon.svg`, `apple-icon.tsx`, `robots.ts`, `sitemap.ts` |
-| Portrait, screenshots, CV | `public/images/`, `public/Marina-Lamey-Gendey-CV.pdf` |
-
-Unconfirmed copy is written as `todo("…")` in `profile.ts` and shows on the page as a striped
-"To confirm" marker. Search for `todo(` to find them all before going live.
+| Design tokens, buttons and the `.dark` / `.light` sections | `src/app/globals.css` |
+| Sections, one component each | `src/components/` |
+| The star of light (WebGL2, about 3 KB) | `src/components/drawStar.ts`, loaded by `Star.tsx` |
+| SEO: metadata, share image, icons, robots, sitemap | `src/app/` |
+| Portrait, screenshots, CV | `public/` |
 
 ## Motion
 
-- Hero: letter-by-letter headline (SplitText), glass cards that follow the cursor at different
-  depths, and a stage that recedes as the next section slides over it.
-- Section headings rise line by line (`RevealHeading`); CTAs are magnetic (`Magnetic`, mouse only).
-- Pinned "Under the interface" layers, a pinned horizontal screenshot gallery (`Gallery`),
-  scroll-focused lists in Approach and Experience (`ScrollFocus`) with a timeline rail that draws.
-- Sections are stacked rounded sheets (`.sheet` in globals.css) with a static film grain on top.
-  Hover and press states are CSS.
-- Everything sits inside `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`, and
-  `useGSAP` reverts tweens and ScrollTriggers on unmount. With reduced motion on, the page is
-  fully static and nothing is hidden.
-- The pinned sequence only runs at 961px and wider. Smaller screens get a static exploded stack
-  and a plain list.
+There is no animation library.
+
+- **Opening:** the name, then the sentence, in CSS. It plays once per tab; `.opened` on `<html>` skips it.
+- **Star:** thousands of points placed by a vertex shader. It loads after the text, stops off screen,
+  and uses fewer points on phones. Without WebGL the page simply has no star.
+- **Transitions:** `.portal` is a star-shaped cut-out. It opens into About and closes onto the last star.
+- **Scroll effects** (header bar, counting numbers, About sentence, screens standing up): CSS scroll-driven animations.
+  Browsers without them show the finished state.
+- **Projects:** each is a full-screen scene (`Work.tsx`), sticky so the next slides over it. The screens
+  are CSS 3D; `PointerTilt` only passes the mouse position to CSS.
+- **Stack model:** six CSS 3D sheets; an IntersectionObserver marks the layer being read.
+- With reduced motion on, nothing moves and nothing is hidden.
 
 ## Deploy to Vercel
 

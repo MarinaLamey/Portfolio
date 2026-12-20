@@ -1,0 +1,16 @@
+.image {
+  width: 100%;
+  max-height: calc(100dvh - 12rem);
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.caption {
+  color: var(--muted);
+}
+
+.caption code {
+  color: var(--fg);
+  font-size: 0.95em;
+}

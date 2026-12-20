@@ -1,0 +1,165 @@
+/* Taller than the screen: the stage stays while the star opens into the sky. */
+.scroll {
+  height: 170svh;
+}
+
+.portal {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  scale: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll {
+      height: 240svh;
+      view-timeline: --opening block;
+    }
+    .portal {
+      animation: open ease-in both;
+      animation-timeline: --opening;
+      animation-range: contain 42% contain 78%;
+    }
+  }
+}
+
+@keyframes open {
+  from {
+    scale: 0;
+    rotate: -90deg;
+  }
+  to {
+    scale: 2;
+    rotate: 0deg;
+  }
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 35rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.star {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 6rem var(--pad) clamp(1.5rem, 4.5vh, 2.75rem);
+}
+
+.headline {
+  font-size: clamp(2.5rem, min(6.6vw, 12.4svh), 8.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+/* Each line rises out of its own edge; the padding keeps descenders inside the mask. */
+.row {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.row > span {
+  display: inline-block;
+}
+
+.icon {
+  width: 0.74em;
+  height: 0.74em;
+  margin-left: 0.08em;
+  vertical-align: -0.06em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iconInk {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(1.75rem, 5vh, 3.25rem);
+}
+
+.foot p {
+  max-width: 31rem;
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .headline {
+    font-size: clamp(2.3rem, 11.6vw, 4.6rem);
+  }
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row > span {
+    animation: rise 1.1s calc(var(--intro) + 0.45s) var(--ease) both;
+  }
+  .row:nth-of-type(3) > span {
+    animation-delay: calc(var(--intro) + 0.53s);
+  }
+  .row:nth-of-type(4) > span {
+    animation-delay: calc(var(--intro) + 0.61s);
+  }
+  .foot {
+    animation: appear 0.9s calc(var(--intro) + 0.95s) ease both;
+  }
+}
+
+:global(.opened) :is(.row > span, .foot) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll {
+    height: 100svh;
+    min-height: 35rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

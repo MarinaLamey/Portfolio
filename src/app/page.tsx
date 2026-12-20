@@ -1,12 +1,11 @@
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Layers } from "@/components/sections/Layers";
-import { Work } from "@/components/sections/Work";
-import { Approach } from "@/components/sections/Approach";
-import { Experience } from "@/components/sections/Experience";
-import { Certificates } from "@/components/sections/Certificates";
-import { Contact } from "@/components/sections/Contact";
+import { Header } from "@/components/Header";
+import { Opening } from "@/components/Opening";
+import { About } from "@/components/About";
+import { Work } from "@/components/Work";
+import { Stack } from "@/components/Stack";
+import { Experience } from "@/components/Experience";
+import { Certificates } from "@/components/Certificates";
+import { Contact } from "@/components/Contact";
 import { person } from "@/content/profile";
 
 const jsonLd = {
@@ -23,13 +22,12 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
-      <SiteHeader />
+      <Header />
       <main id="main">
-        <Hero />
+        <Opening />
         <About />
-        <Layers />
         <Work />
-        <Approach />
+        <Stack />
         <Experience />
         <Certificates />
         <Contact />

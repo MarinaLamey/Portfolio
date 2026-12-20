@@ -1,14 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 import { person, site } from "@/content/profile";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
 
 const description =
   "Senior Full Stack Engineer building web products with React, Next.js and Node.js, and the NestJS, Kafka and PostgreSQL systems behind them.";
@@ -54,19 +49,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070708",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
-// Marks the document as JS-enabled before first paint, so intro elements can
-// start hidden without a flash. Without JS, nothing is hidden.
-const jsFlag = `document.documentElement.classList.add('js')`;
+// The opening animation plays once per visit. Coming back in the same tab, or
+// arriving on a #link, shows the finished page at once.
+const introFlag = `try{if(location.hash||sessionStorage.opened)document.documentElement.classList.add('opened');sessionStorage.opened=1}catch{}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en" className={host.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+        <script dangerouslySetInnerHTML={{ __html: introFlag }} />
       </head>
       <body>
         <a className="skip-link" href="#main">

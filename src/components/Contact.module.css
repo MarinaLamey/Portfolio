@@ -1,0 +1,122 @@
+.stage {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.anchor {
+  position: absolute;
+  bottom: 0;
+  height: 100svh;
+}
+
+/* The light shrinks onto the exact spot where the star of points is waiting. */
+.portal {
+  top: 39.9%;
+  left: calc(100% - min(38.9svh, 21.5vw));
+  translate: -50% -50%;
+  scale: 0;
+}
+
+@media (max-aspect-ratio: 95/100) {
+  .portal {
+    top: 29%;
+    left: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .contact {
+      height: 200svh;
+      view-timeline: --ending block;
+    }
+    .stage {
+      position: sticky;
+      top: 0;
+    }
+    .portal {
+      animation: close ease-out both;
+      animation-timeline: --ending;
+      animation-range: contain 2% contain 68%;
+    }
+  }
+}
+
+@keyframes close {
+  from {
+    scale: 2.6;
+    rotate: 0deg;
+  }
+  to {
+    scale: 0;
+    rotate: 110deg;
+  }
+}
+
+.star {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding: 7rem var(--pad) clamp(1.25rem, 3.5vh, 2rem);
+}
+
+.title {
+  max-width: 15ch;
+  font-size: clamp(2.3rem, min(5.4vw, 10svh), 7rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.lead {
+  margin-top: 1.5rem;
+  font-size: var(--fs-lead);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.email a {
+  font-size: clamp(1.3rem, 0.9rem + 1.7vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-top: clamp(2rem, 6vh, 4rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .copy {
+    padding-top: 46svh;
+  }
+}
