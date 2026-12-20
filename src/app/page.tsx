@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Projects } from "@/components/Projects";
 import { About, Approach, Contact, Experience, Intro, Stack } from "@/components/Stops";
 import { Certificates } from "@/components/Certificates";
+import { Glide } from "@/components/Glide";
 import { World } from "@/components/World";
 import { person } from "@/content/profile";
 
@@ -21,6 +22,7 @@ export default function Home() {
     <>
       <Header />
       <World />
+      <Glide />
       <main id="main">
         <Intro />
         <Projects />

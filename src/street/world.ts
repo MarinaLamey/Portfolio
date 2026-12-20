@@ -7,7 +7,7 @@ import { route } from "./route";
 const { clamp, lerp, smoothstep, smootherstep } = T.MathUtils;
 
 /**
- * Negm Street. The page scrolls normally; this file reads which section is on
+ * Negm Street. The page scrolls as a page does; this file reads which section is on
  * screen and puts the camera, the light and Marina in the matching place.
  */
 export function buildWorld(canvas: HTMLCanvasElement, font: { body: string; sign: string }, onReady: () => void) {
@@ -250,7 +250,7 @@ export function buildWorld(canvas: HTMLCanvasElement, font: { body: string; sign
     before = stamp;
     time += dt;
     const goal = read();
-    const ease = 1 - Math.exp(-6 * dt);
+    const ease = 1 - Math.exp(-4.2 * dt);
     // A jump to a far section moves there directly instead of racing down the street.
     if (Math.abs(goal.at - now.at) > 2.2) {
       Object.assign(now, goal);
