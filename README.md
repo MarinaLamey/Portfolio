@@ -1,6 +1,6 @@
 # Marina Lamey Gendey — portfolio
 
-Personal portfolio built with Next.js 16 (App Router), TypeScript and CSS Modules.
+Personal portfolio built with Next.js 16 (App Router), TypeScript, three.js and CSS Modules.
 
 ## Run it locally
 
@@ -17,31 +17,41 @@ npm run lint       # ESLint
 npm run build      # production build
 ```
 
+## Negm Street
+
+The whole page is one 3D street in Cairo, from sunset to the stars. Every section is a place on it, and a small
+figure of Marina walks with the visitor. *Negm* is Arabic for star.
+
+| Section | Place |
+| --- | --- |
+| Projects | A shop, a cinema and a studio |
+| About | The billboard above the rooftops |
+| Stack | A building without its front wall: six layers, six rooms, one lift |
+| Experience | The bus stop |
+| Certificates | A gallery with the real certificates on the wall |
+| Contact | The end of the street, at night |
+
 ## Where things live
 
 | What | Where |
 | --- | --- |
 | All text, links, projects and experience | `src/content/profile.ts` (the only file to edit for content) |
-| Design tokens, buttons and the `.dark` / `.light` sections | `src/app/globals.css` |
-| Sections, one component each | `src/components/` |
-| The star of light (WebGL2, about 3 KB) | `src/components/drawStar.ts`, loaded by `Star.tsx` |
-| SEO: metadata, share image, icons, robots, sitemap | `src/app/` |
-| Portrait, screenshots, CV | `public/` |
+| Where the camera, the light and Marina are at each stop | `src/street/route.ts` |
+| The buildings | `src/street/places.ts`, `works.ts` (the stack), `street.ts` (neighbours, road, horizon) |
+| The figure of Marina | `src/street/marina.ts` |
+| Rendering, time of day, quality | `src/street/world.ts` |
+| Building blocks: windows, balconies, mashrabiya, palms | `src/street/kit.ts`, surfaces in `textures.ts` |
+| The panels of text | `src/components/` |
+| Colours, type and buttons | `src/app/globals.css` |
 
-## Motion
+## How it stays fast and readable
 
-There is no animation library.
-
-- **Opening:** the name, then the sentence, in CSS. It plays once per tab; `.opened` on `<html>` skips it.
-- **Star:** thousands of points placed by a vertex shader. It loads after the text, stops off screen,
-  and uses fewer points on phones. Without WebGL the page simply has no star.
-- **Transitions:** `.portal` is a star-shaped cut-out. It opens into About and closes onto the last star.
-- **Scroll effects** (header bar, counting numbers, About sentence, screens standing up): CSS scroll-driven animations.
-  Browsers without them show the finished state.
-- **Projects:** each is a full-screen scene (`Work.tsx`), sticky so the next slides over it. The screens
-  are CSS 3D; `PointerTilt` only passes the mouse position to CSS.
-- **Stack model:** six CSS 3D sheets; an IntersectionObserver marks the layer being read.
-- With reduced motion on, nothing moves and nothing is hidden.
+- All text is ordinary HTML above the canvas. The street is decoration (`aria-hidden`), so the page reads the same
+  without WebGL, and before the street has loaded.
+- three.js loads after the text. The buildings are made of simple shapes in code; only screenshots are downloaded.
+- Everything that stands still is merged by material, so hundreds of boxes become a few dozen draw calls.
+- If frames get slow, the street is drawn with fewer pixels instead of fewer frames.
+- With reduced motion on, each section shows one still picture: no travelling, no loops.
 
 ## Deploy to Vercel
 

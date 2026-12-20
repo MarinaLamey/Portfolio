@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk } from "next/font/google";
+import { Host_Grotesk, Lalezar } from "next/font/google";
 import { person, site } from "@/content/profile";
 import "./globals.css";
 
 const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
+const lalezar = Lalezar({ weight: "400", subsets: ["latin"], variable: "--font-lalezar", display: "swap", preload: true });
 
 const description =
   "Senior Full Stack Engineer building web products with React, Next.js and Node.js, and the NestJS, Kafka and PostgreSQL systems behind them.";
@@ -49,20 +50,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#2a1330",
   colorScheme: "dark",
 };
 
-// The opening animation plays once per visit. Coming back in the same tab, or
-// arriving on a #link, shows the finished page at once.
-const introFlag = `try{if(location.hash||sessionStorage.opened)document.documentElement.classList.add('opened');sessionStorage.opened=1}catch{}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={host.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introFlag }} />
-      </head>
+    <html lang="en" className={`${host.variable} ${lalezar.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

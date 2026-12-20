@@ -1,51 +1,26 @@
-.certificates {
-  padding-block: calc(var(--section) * 0.6) calc(var(--section) * 0.5);
+.gallery {
+  padding: 22svh var(--pad) 18svh;
 }
 
 .award {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
-  align-items: center;
-  margin-top: clamp(3rem, 6vw, 6rem);
-  padding: clamp(1.25rem, 4vw, 4rem);
-  border-radius: var(--radius);
-  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
 }
 
-.thumb {
-  position: relative;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.thumb img {
-  width: 100%;
-  border-radius: 8px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
-}
-
-.thumb > span {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
+.award h3,
+.issuer h3 {
+  font-size: var(--fs-sub);
 }
 
 .award h3 {
-  font-size: 1.0625rem;
-  font-weight: 600;
   color: var(--accent);
 }
 
-.award blockquote {
-  margin-block: 1rem 1.5rem;
-  font-size: var(--fs-title);
-  font-size: clamp(1.6rem, 1rem + 2.1vw, 3.1rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+.award button {
+  margin-top: 0.4rem;
 }
 
 .muted {
@@ -57,63 +32,31 @@
 }
 
 .issuer {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 1rem var(--gap);
-  margin-top: clamp(3rem, 5vw, 5rem);
-  padding-top: 1.25rem;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
   border-top: 1px solid var(--line);
-}
-
-.issuer h3 {
-  max-width: 16ch;
-  font-size: var(--fs-sub);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-
-.issuer h3 + p {
-  margin-top: 0.4rem;
 }
 
 .course {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.course + .course {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
+  gap: 1rem;
+  margin-top: 0.9rem;
 }
 
 .course h4 {
-  max-width: 34rem;
-  font-size: 1.15rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.actions {
-  display: flex;
+.course :global(.buttons) {
   flex: none;
-  flex-wrap: wrap;
-  gap: 0.5rem;
 }
 
-@media (max-width: 860px) {
-  .award,
-  .issuer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .course {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.8rem;
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .gallery {
+    padding: 50svh 0.75rem 12svh;
   }
 }

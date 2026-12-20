@@ -9,7 +9,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(0 0 0 / 0.82);
+  background: rgb(26 8 32 / 0.82);
 }
 
 @media (prefers-reduced-motion: no-preference) {

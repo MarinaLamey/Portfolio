@@ -1,0 +1,25 @@
+/* The sky is painted in CSS first, so the page has its sunset before the street arrives. */
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#7f8aa6, #d58f8a 38%, #f99d68 68%, #e2a26c);
+}
+
+.world canvas {
+  display: block;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.world canvas[data-ready] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world canvas {
+    transition: none;
+  }
+}

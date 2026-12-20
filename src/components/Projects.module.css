@@ -1,0 +1,129 @@
+/* The section is taller than the screen, so the visitor stays at the building for a moment. */
+.stop {
+  height: 175svh;
+}
+
+.hold {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 100svh;
+  padding: 5.5rem var(--pad) clamp(1rem, 4.5svh, 2.75rem);
+}
+
+.kind {
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.summary {
+  margin-top: 0.6rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-block: 1.1rem 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.metrics dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.7rem);
+  line-height: 1.05;
+}
+
+.metrics dt {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* ---------- Pop-up with the build ---------- */
+.details {
+  display: grid;
+  gap: 2rem;
+}
+
+.shots,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.shots img {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.shots figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+.columns h3 {
+  font-size: var(--fs-sub);
+}
+
+.columns ul,
+.columns dl {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.columns li,
+.columns dl div {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.columns dt,
+.columns li {
+  font-weight: 600;
+}
+
+.columns dd,
+.columns dl + p {
+  color: var(--muted);
+}
+
+.columns dl + p {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hold {
+    padding-inline: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .shots,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Short screens: let the sign scroll instead of cutting it off. */
+@media (max-height: 600px) {
+  .stop {
+    height: auto;
+  }
+  .hold {
+    position: relative;
+    height: auto;
+    min-height: 150svh;
+  }
+}
