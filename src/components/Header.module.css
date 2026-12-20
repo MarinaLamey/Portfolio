@@ -1,0 +1,141 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem 0;
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: 0.5rem 1.35rem;
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 10px 26px -10px rgb(26 8 32 / 0.6);
+  pointer-events: auto;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(0.9rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+}
+
+.nav a {
+  padding-block: 0.35rem;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 200ms ease;
+}
+
+.nav a:hover {
+  text-decoration-color: currentColor;
+}
+
+.nav a[aria-current] {
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 3px;
+}
+
+.toggle {
+  display: none;
+}
+
+.toggle,
+.menuTop button {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 244 224 / 0.16);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menu {
+  --fg: var(--paper);
+  --bg: var(--ink);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0.75rem 1.25rem 2rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  pointer-events: auto;
+}
+
+.menu:popover-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-block: 0.4rem;
+}
+
+.menuTop span {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.menu nav {
+  display: grid;
+  width: 100%;
+}
+
+.menu nav a {
+  padding-block: 0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 13vw, 4.4rem);
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+  .toggle {
+    display: block;
+  }
+  .bar {
+    padding: 0.3rem 0.35rem 0.3rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu:popover-open {
+    animation: appear 220ms ease;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

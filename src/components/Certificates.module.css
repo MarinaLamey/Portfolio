@@ -1,0 +1,62 @@
+.gallery {
+  padding: 22svh var(--pad) 18svh;
+}
+
+.award {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.award h3,
+.issuer h3 {
+  font-size: var(--fs-sub);
+}
+
+.award h3 {
+  color: var(--accent);
+}
+
+.award button {
+  margin-top: 0.4rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.issuer {
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.course {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.course h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.course :global(.buttons) {
+  flex: none;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .gallery {
+    padding: 50svh 0.75rem 12svh;
+  }
+}

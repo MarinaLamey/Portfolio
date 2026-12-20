@@ -1,14 +1,8 @@
 /**
  * Single source of truth for everything the site says about Marina.
  * Every fact here comes from her CV or from details she gave directly.
- * Anything not yet confirmed is wrapped in `todo()` so it renders as a visible
- * placeholder and can be found with a search for "todo(".
  * Copy is kept short on purpose: numbers and visuals first, sentences second.
  */
-
-export type Todo = { kind: "todo"; note: string };
-export const todo = (note: string): Todo => ({ kind: "todo", note });
-export type Text = string | Todo;
 
 /**
  * The site's own address, used for canonical links, the sitemap and social previews.
@@ -46,33 +40,21 @@ export const person = {
 };
 
 export const hero = {
-  lineInterface: "I build the interface",
-  lineSystem: "and the systems behind it.",
-  statement: "Nearly six years shipping React, Next.js and Node.js products, from the screen down to the data.",
-  now: "Now building fintech products for small and medium businesses at MI Technologies.",
-  apps: "15+",
+  intro:
+    "Senior Full Stack Engineer in Cairo. Now building fintech at MI Technologies, after 15+ production apps since 2020.",
 };
 
 export const about = {
   pull: "I studied how people think before I wrote code for them. It still shapes every interface I build.",
 };
 
-export type KpiViz =
-  | { kind: "dots"; count: number }
-  | { kind: "ring"; percent: number }
-  | { kind: "beforeAfter"; after: number }
-  | { kind: "years"; from: number; to: number }
-  | { kind: "threshold"; value: number; max: number };
-
 export type Kpi = {
   id: string;
-  /** Counted up from zero on scroll. */
   value: number;
   prefix?: string;
   suffix?: string;
   label: string;
   how?: string;
-  viz: KpiViz;
 };
 
 /** Every number here is from the CV. */
@@ -83,16 +65,14 @@ export const kpis: Kpi[] = [
     suffix: "+",
     label: "Production apps delivered",
     how: "Full stack, Next.js to PostgreSQL",
-    viz: { kind: "dots", count: 15 },
   },
-  { id: "lighthouse", value: 95, suffix: "+", label: "Lighthouse performance", viz: { kind: "ring", percent: 95 } },
+  { id: "lighthouse", value: 95, suffix: "+", label: "Lighthouse performance" },
   {
     id: "lcp",
     value: 1,
     prefix: "<",
     suffix: "s",
     label: "Largest Contentful Paint",
-    viz: { kind: "threshold", value: 1, max: 2.5 },
   },
   {
     id: "faster",
@@ -100,7 +80,6 @@ export const kpis: Kpi[] = [
     suffix: "%",
     label: "Faster data fetching",
     how: "Redis + TanStack Query",
-    viz: { kind: "beforeAfter", after: 60 },
   },
   {
     id: "errors",
@@ -108,7 +87,6 @@ export const kpis: Kpi[] = [
     suffix: "%",
     label: "Fewer runtime errors",
     how: "Strict TypeScript + Prisma",
-    viz: { kind: "beforeAfter", after: 65 },
   },
   {
     id: "years",
@@ -116,7 +94,6 @@ export const kpis: Kpi[] = [
     suffix: "+",
     label: "Years shipping",
     how: "Freelance since 2020, now at MI Technologies",
-    viz: { kind: "years", from: 2020, to: 2026 },
   },
 ];
 
@@ -385,7 +362,8 @@ export type Role = {
   title: string;
   org: string;
   period: string;
-  start: string; // ISO month, used for <time>
+  start: string; // ISO month, used for <time> and the timeline
+  end?: string; // ISO month, left out for the current role
   place: string;
   note?: string;
   points: string[];
@@ -411,6 +389,7 @@ export const experience: Role[] = [
     org: "Outlier",
     period: "April 2026 to May 2026",
     start: "2026-04",
+    end: "2026-05",
     place: "Remote, contract",
     points: ["Evaluated multi-language code used to train LLMs", "Wrote, optimized and reviewed code solutions"],
   },
@@ -419,6 +398,7 @@ export const experience: Role[] = [
     org: "Fiverr & Upwork",
     period: "October 2020 to January 2026",
     start: "2020-10",
+    end: "2026-01",
     place: "Cairo, remote clients",
     points: [
       "15+ production full-stack apps",
@@ -548,10 +528,9 @@ export const recognition = {
 };
 
 export const nav = [
+  { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
-  { id: "work", label: "Work" },
-  { id: "approach", label: "Approach" },
   { id: "experience", label: "Experience" },
   { id: "certificates", label: "Certificates" },
   { id: "contact", label: "Contact" },

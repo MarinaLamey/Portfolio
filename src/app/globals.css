@@ -1,63 +1,25 @@
 /* ------------------------------------------------------------------
-   Design tokens
-   Dark tech base. The accents still come from the portrait: crimson from
-   the jacket (used as light, not fill), brass from the glasses.
+   Negm Street. Colours come from the street at sunset: plum shadows,
+   paper signs, cinema red and lamp light. Lalezar is the lettering of old
+   Egyptian film posters; Host Grotesk does the reading.
    ------------------------------------------------------------------ */
 :root {
-  --c-oxblood: #8c2235;
-  --c-oxblood-deep: #2a0a12;
-  --c-crimson: #d23a55;
-  --c-ink: #070708;
-  --c-ink-2: #0e0e10;
-  --c-panel: #131316;
-  --c-limestone: #ecebe8;
-  --c-limestone-2: #dddbd6;
-  --c-olive: #6f735c;
-  --c-brass: #d0ab6e;
+  --ink: #2a1330;
+  --paper: #fff4e0;
+  --red: #c22538;
+  --sun: #ffc35c;
 
-  --c-on-dark: #f2f1ee;
-  --c-on-dark-muted: rgb(242 241 238 / 0.62);
-  --c-on-light: #0e0e10;
-  --c-on-light-muted: #55545a;
-  --c-line-dark: rgb(255 255 255 / 0.1);
-  --c-line-light: rgb(14 14 16 / 0.12);
+  --font: var(--font-host), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-lalezar), var(--font-host), system-ui, sans-serif;
+  --fs-title: clamp(2.3rem, 1.5rem + 2.6vw, 4.1rem);
+  --fs-sub: clamp(1.5rem, 1.25rem + 0.8vw, 2.05rem);
+  --fs-lead: clamp(1.08rem, 1rem + 0.32vw, 1.3rem);
 
-  --glow-crimson: radial-gradient(closest-side, rgb(210 58 85 / 0.35), transparent);
-  --grid-lines:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 72px 72px,
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px) 0 0 / 72px 72px;
-
-  --font-display: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-code: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-
-  /* Type scale: fluid, roughly a perfect fourth between steps */
-  --fs-hero: clamp(2.9rem, 1.6rem + 5.6vw, 7.25rem);
-  --fs-h2: clamp(2.2rem, 1.5rem + 3vw, 4.25rem);
-  --fs-h3: clamp(1.45rem, 1.2rem + 1vw, 2.1rem);
-  --fs-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
-  --fs-body: 1.0625rem;
-  --fs-small: 0.9rem;
-  --fs-tiny: 0.8rem;
-
-  --space-section: clamp(5.5rem, 3.5rem + 8vw, 10.5rem);
-  --gutter: clamp(1.25rem, 0.6rem + 3.2vw, 3rem);
-  --container: 1320px;
-
-  /* Radius by hierarchy: frames > panels > controls */
-  --r-frame: 28px;
-  --r-panel: 18px;
-  --r-control: 999px;
-
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-  --header-h: 72px;
+  --pad: clamp(1rem, 3vw, 2.75rem);
+  --radius: 22px;
+  --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
-/* ------------------------------------------------------------------
-   Base
-   ------------------------------------------------------------------ */
 *,
 *::before,
 *::after {
@@ -67,27 +29,18 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
-  background: var(--c-ink);
-  color-scheme: dark;
-}
-
-@media (pointer: fine) {
-  html {
-    overscroll-behavior: none;
-  }
+  background: #f0a06c;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  color: var(--c-on-dark);
-  background: var(--c-ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -100,15 +53,25 @@ ul,
 ol,
 dl,
 dd,
-figure {
+figure,
+blockquote {
   margin: 0;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   text-wrap: balance;
-  font-weight: 500;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0;
 }
 
 p {
@@ -130,43 +93,117 @@ img {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.2em;
 }
 
 button {
   font: inherit;
+  letter-spacing: inherit;
   color: inherit;
 }
 
 a,
-button {
+button,
+summary {
   touch-action: manipulation;
 }
 
 :focus-visible {
-  outline: 2px solid var(--c-brass);
+  outline: 3px solid var(--sun);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
+}
+
+.light :focus-visible {
+  outline-color: var(--red);
 }
 
 ::selection {
-  background: var(--c-brass);
-  color: var(--c-ink);
-}
-
-code {
-  font-family: var(--font-code);
-  font-size: 0.9em;
+  background: var(--sun);
+  color: var(--ink);
 }
 
 /* ------------------------------------------------------------------
-   Utilities
+   Shared pieces
    ------------------------------------------------------------------ */
-.container {
+.light {
+  --fg: var(--ink);
+  --bg: var(--paper);
+  --accent: var(--red);
+  --muted: rgb(42 19 48 / 0.74);
+  --line: rgb(42 19 48 / 0.18);
+  background: var(--bg);
+  color: var(--fg);
+  color-scheme: light;
+}
+
+.dark {
+  --fg: var(--paper);
+  --bg: var(--ink);
+  --accent: var(--sun);
+  --muted: rgb(255 244 224 / 0.78);
+  --line: rgb(255 244 224 / 0.26);
+  color: var(--fg);
+}
+
+/* Words on the street are always on a paper sign, so they read over any scene. */
+.panel {
   width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+  max-width: 35rem;
+  padding: clamp(1.25rem, 2.2vw, 2.1rem);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -18px rgb(26 8 32 / 0.55);
+}
+
+.title {
+  font-size: var(--fs-title);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.42;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 11%, transparent);
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.solid {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: color-mix(in srgb, var(--fg) 20%, transparent);
+  }
+  .btn.solid:hover {
+    background: color-mix(in srgb, var(--fg) 84%, var(--bg));
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .visually-hidden {
@@ -187,78 +224,14 @@ code {
   left: 12px;
   z-index: 100;
   padding: 0.7rem 1.1rem;
-  border-radius: var(--r-control);
-  background: var(--c-limestone);
-  color: var(--c-on-light);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
-  transform: translateY(-160%);
-  transition: transform 200ms var(--ease-out);
+  transform: translateY(-200%);
 }
 
 .skip-link:focus-visible {
-  transform: translateY(0);
-}
-
-/* Light chapters flip the text colours. */
-.surface-light {
-  background: var(--c-limestone);
-  color: var(--c-on-light);
-  color-scheme: light;
-}
-
-/* Elements the GSAP intro will reveal start hidden only when JS is running
-   and motion is allowed. A failsafe shows them after 2.5s whatever happens. */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-intro] {
-    visibility: hidden;
-    animation: intro-failsafe 0s linear 2.5s forwards;
-  }
-}
-
-@keyframes intro-failsafe {
-  to {
-    visibility: visible;
-  }
-}
-
-/* ------------------------------------------------------------------
-   Depth: sections are sheets stacked on each other, and a fine film
-   grain sits over everything. The grain is static, never animated.
-   ------------------------------------------------------------------ */
-.sheet {
-  position: relative;
-  margin-top: -36px;
-  border-radius: 36px 36px 0 0;
-  box-shadow: 0 -40px 80px -40px rgb(0 0 0 / 0.55);
-}
-
-@media (max-width: 560px) {
-  .sheet {
-    margin-top: -24px;
-    border-radius: 24px 24px 0 0;
-  }
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-card],
-  .js [data-backdrop] {
-    visibility: hidden;
-    animation: intro-failsafe 0s linear 2.5s forwards;
-  }
-}
-
-/* Dark sheets need a hairline to separate from the sheet underneath. */
-.sheet {
-  border-top: 1px solid rgb(255 255 255 / 0.08);
+  transform: none;
 }
