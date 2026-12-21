@@ -1,5 +1,7 @@
 .work {
   padding: 18svh var(--pad) 10svh;
+  /* The laptop base reaches a little past the screen; never past the page */
+  overflow-x: clip;
 }
 
 .head {
