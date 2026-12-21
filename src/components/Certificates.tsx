@@ -11,8 +11,7 @@ export function Certificates() {
   return (
     <section
       id="certificates"
-      data-section="certificates"
-      data-stop="certificates"
+      data-section="certificates"
       className={styles.gallery}
       aria-labelledby="certificates-title"
     >

@@ -32,11 +32,12 @@ export const person = {
   },
   cv: "/Marina-Lamey-Gendey-CV.pdf",
   portrait: {
-    src: "/images/marina-portrait-v2.jpg",
-    width: 900,
-    height: 1125,
-    alt: "Marina Lamey Gendey, smiling, wearing round gold-rimmed glasses and a black blazer, against a deep red background",
+    src: "/images/marina-portrait.webp",
+    width: 1150,
+    height: 1368,
+    alt: "Marina Lamey Gendey in black and white, smiling, with long wavy hair, round metal-rimmed glasses, a black blazer over a white top and a small pendant necklace",
   },
+
 };
 
 export const hero = {
@@ -147,6 +148,8 @@ export type CaseStudy = {
   highlights: string[];
   architecture?: { layer: string; tools: string[] }[];
   shots?: { desktop: Shot; mobile: Shot; detail?: Shot };
+  /** The pictures shown in the showcase: the app on a laptop and on a phone */
+  showcase?: { desktop: Shot; phone: Shot };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -173,6 +176,20 @@ export const caseStudies: CaseStudy[] = [
       { label: "Visit the live store", href: "https://e-commerce-website-next-js-type-scr.vercel.app" },
       { label: "Code on GitHub", href: "https://github.com/MarinaLamey" },
     ],
+    showcase: {
+      desktop: {
+        src: "/images/work/n-negm-product-desktop.jpg",
+        width: 2880,
+        height: 1800,
+        alt: "N-Negm Cartilla product page on a laptop: an eyeshadow palette with its price and stock",
+      },
+      phone: {
+        src: "/images/work/n-negm-home-phone.jpg",
+        width: 1170,
+        height: 2532,
+        alt: "N-Negm Cartilla home page on a phone: All you need in one place, with a Shop now button",
+      },
+    },
     metrics: [
       { value: "95+", label: "Lighthouse score" },
       { value: "<1s", label: "Page loads" },
@@ -239,6 +256,20 @@ export const caseStudies: CaseStudy[] = [
       { label: "Open the live app", href: "https://negm-cinema-project.vercel.app" },
       { label: "Code on GitHub", href: "https://github.com/MarinaLamey/NegmCinemaProject" },
     ],
+    showcase: {
+      desktop: {
+        src: "/images/work/negmcinema-hero-desktop.jpg",
+        width: 2880,
+        height: 1800,
+        alt: "NegmCinema home page on a laptop: Avengers: Doomsday billed as number 1 this week, with Film details and Watch trailer buttons",
+      },
+      phone: {
+        src: "/images/work/negmcinema-home-phone.jpg",
+        width: 1170,
+        height: 2532,
+        alt: "NegmCinema home page on a phone, with the week's top film and the bottom navigation",
+      },
+    },
     metrics: [
       { value: "154", label: "Seats in the 3D cinema" },
       { value: "8", label: "Pages, each loaded on demand" },
@@ -304,6 +335,20 @@ export const caseStudies: CaseStudy[] = [
       { label: "Try the live board", href: "https://kanban-dashboard-rho.vercel.app" },
       { label: "Code on GitHub", href: "https://github.com/MarinaLamey/Kanban-Dashboard" },
     ],
+    showcase: {
+      desktop: {
+        src: "/images/work/kanban-board-desktop.jpg",
+        width: 2880,
+        height: 1800,
+        alt: "Kanban Dashboard on a laptop: Backlog, In progress, Review and Done columns, each with a task card",
+      },
+      phone: {
+        src: "/images/work/kanban-home-phone.jpg",
+        width: 1170,
+        height: 2532,
+        alt: "Kanban Dashboard on a phone, with the task filter and the Backlog column",
+      },
+    },
     metrics: [
       { value: "3", label: "Optimistic mutations" },
       { value: "4", label: "Columns, each paginated" },

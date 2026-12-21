@@ -1,7 +1,6 @@
 /* ------------------------------------------------------------------
-   Negm Street. Colours come from the street at sunset: plum shadows,
-   paper signs, cinema red and lamp light. Lalezar is the lettering of old
-   Egyptian film posters; Host Grotesk does the reading.
+   The universe: deep space, starlight and the gold of one star (Negm).
+   Unbounded for headings, Host Grotesk for reading, JetBrains Mono for code.
    ------------------------------------------------------------------ */
 :root {
   --ink: #2a1330;
@@ -9,10 +8,18 @@
   --red: #c22538;
   --sun: #ffc35c;
 
+  /* The universe */
+  --void: #05060c;
+  --starlight: #f3f1ec;
+  --star-gold: #f5c46a;
+  --space-muted: rgb(226 228 240 / 0.68);
+  --font-space: var(--font-unbounded), var(--font-host), system-ui, sans-serif;
+  --font-code: var(--font-mono), ui-monospace, Consolas, monospace;
+
   --font: var(--font-host), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-lalezar), var(--font-host), system-ui, sans-serif;
-  --fs-title: clamp(2.3rem, 1.5rem + 2.6vw, 4.1rem);
-  --fs-sub: clamp(1.5rem, 1.25rem + 0.8vw, 2.05rem);
+  --font-display: var(--font-unbounded), var(--font-host), system-ui, sans-serif;
+  --fs-title: clamp(1.8rem, 1.3rem + 1.7vw, 2.9rem);
+  --fs-sub: clamp(1.2rem, 1.05rem + 0.5vw, 1.55rem);
   --fs-lead: clamp(1.08rem, 1rem + 0.32vw, 1.3rem);
 
   --pad: clamp(1rem, 3vw, 2.75rem);
@@ -29,7 +36,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: #f0a06c;
+  background: var(--void);
 }
 
 body {
@@ -69,9 +76,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: 0;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -146,13 +153,37 @@ summary {
   color: var(--fg);
 }
 
-/* Words on the street are always on a paper sign, so they read over any scene. */
+/* Words float on frosted glass, so they read over the stars without hiding them. */
 .panel {
+  --fg: var(--starlight);
+  --bg: #0b0d16;
+  --accent: var(--star-gold);
+  --muted: var(--space-muted);
+  --line: rgb(255 255 255 / 0.13);
   width: 100%;
   max-width: 35rem;
   padding: clamp(1.25rem, 2.2vw, 2.1rem);
+  border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: var(--radius);
-  box-shadow: 0 30px 60px -18px rgb(26 8 32 / 0.55);
+  background: linear-gradient(160deg, rgb(40 44 70 / 0.62), rgb(12 14 26 / 0.66) 55%, rgb(40 30 80 / 0.6));
+  color: var(--fg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 30px 70px -24px rgb(0 0 0 / 0.75);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  color-scheme: dark;
+}
+
+.panel :focus-visible {
+  outline-color: var(--star-gold);
+}
+
+/* Browsers without frosted glass get a darker, solid panel instead */
+@supports not (backdrop-filter: blur(1px)) {
+  .panel {
+    background: rgb(14 16 28 / 0.92);
+  }
 }
 
 .title {

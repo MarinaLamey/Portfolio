@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { nav, person } from "@/content/profile";
+import { SoundToggle } from "./SoundToggle";
 import styles from "./Header.module.css";
 
 /**
@@ -42,9 +43,12 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <button type="button" className={styles.toggle} popoverTarget="menu">
-          Menu
-        </button>
+        <div className={styles.actions}>
+          <SoundToggle />
+          <button type="button" className={styles.toggle} popoverTarget="menu">
+            Menu
+          </button>
+        </div>
       </div>
 
       <div ref={menu} id="menu" popover="auto" className={styles.menu}>

@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Host_Grotesk, Lalezar } from "next/font/google";
+import { Host_Grotesk, JetBrains_Mono, Unbounded } from "next/font/google";
 import { person, site } from "@/content/profile";
 import "./globals.css";
 
 const host = Host_Grotesk({ subsets: ["latin"], variable: "--font-host", display: "swap" });
-const lalezar = Lalezar({ weight: "400", subsets: ["latin"], variable: "--font-lalezar", display: "swap", preload: true });
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap", weight: ["600"] });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", weight: ["400"] });
 
 const description =
   "Senior Full Stack Engineer building web products with React, Next.js and Node.js, and the NestJS, Kafka and PostgreSQL systems behind them.";
@@ -50,13 +51,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2a1330",
+  themeColor: "#05060c",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${host.variable} ${lalezar.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${host.variable} ${unbounded.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip-link" href="#main">
           Skip to content

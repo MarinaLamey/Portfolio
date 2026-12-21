@@ -1,0 +1,25 @@
+/* Deep space is painted in CSS first, so the page is dark before the stars arrive. */
+.universe {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 80% at 70% 30%, #10142a 0%, #05060c 60%);
+}
+
+.universe canvas {
+  display: block;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+
+.universe canvas[data-ready] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe canvas {
+    transition: none;
+  }
+}
