@@ -1,33 +1,122 @@
-/* ---------- The street at sunset ---------- */
-.intro {
-  height: 135svh;
-  padding: clamp(5.25rem, 13svh, 8rem) var(--pad) 0;
-}
-
-.intro h1 {
-  font-size: clamp(4.2rem, min(11.2vw, 20svh), 12.5rem);
-  line-height: 0.8;
-}
-
-.intro .buttons,
-.intro > div {
-  margin-top: 1.4rem;
-  background: none;
-}
-
-.intro > p {
-  max-width: 33rem;
-  margin-top: 0.4rem;
-  font-weight: 500;
-}
-
-.intro .paper {
-  background: var(--paper);
-}
-
-/* ---------- Longer reading: the panel scrolls past its place ---------- */
+/* ---------- Sections on glass ---------- */
 .flow {
-  padding: 22svh var(--pad) 18svh;
+  padding: 16svh var(--pad) 12svh;
+}
+
+.wide {
+  max-width: 46rem;
+}
+
+.head {
+  max-width: 46rem;
+  margin-bottom: 2.4rem;
+}
+
+.head h2 {
+  font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4.4rem);
+  line-height: 0.98;
+  color: var(--starlight);
+}
+
+.head p {
+  margin-top: 1rem;
+  font-size: var(--fs-lead);
+  color: var(--space-muted);
+}
+
+/* ---------- About: the portrait in orbit beside the words ---------- */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.portrait {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(22rem, 70vw);
+  aspect-ratio: 1;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 26%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15), 0 30px 90px -30px rgb(245 196 106 / 0.45);
+}
+
+/* A thin orbit with a small star travelling on it */
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.portrait::before {
+  inset: -7%;
+  border: 1px solid rgb(245 196 106 / 0.35);
+  border-radius: 50%;
+}
+
+.portrait::after {
+  top: 50%;
+  left: -7%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--star-gold);
+  box-shadow: 0 0 14px 4px rgb(245 196 106 / 0.7);
+  transform-origin: calc(min(22rem, 70vw) * 0.57 + 5px) 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait::after {
+    animation: orbit 14s linear infinite;
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.about :global(.panel) {
+  flex: 1 1 30rem;
+  max-width: 40rem;
+}
+
+/* ---------- Stack: six layers ---------- */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  max-width: 64rem;
+}
+
+.layers li {
+  max-width: none;
+}
+
+.layers h3 {
+  margin-top: 0.4rem;
+  font-size: var(--fs-sub);
+}
+
+.layers h3 + p {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+
+.level {
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  color: var(--accent);
 }
 
 .numbers {
@@ -47,7 +136,7 @@
 
 .numbers dd {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 1.8rem + 1.8vw, 3.6rem);
+  font-size: clamp(2.2rem, 1.7rem + 1.6vw, 3.2rem);
   line-height: 1;
   color: var(--accent);
 }
@@ -63,27 +152,6 @@
   color: var(--muted);
 }
 
-/* ---------- One floor at a time ---------- */
-.floor {
-  display: flex;
-  align-items: center;
-  height: 78svh;
-  padding-inline: var(--pad);
-}
-
-.floor > div {
-  max-width: 27rem;
-}
-
-.level {
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.floor h3 {
-  margin-block: 0.15rem 0.5rem;
-}
-
 .rules {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -92,7 +160,8 @@
 }
 
 .rules h3 {
-  font-size: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
 }
 
 .rules p {
@@ -134,14 +203,14 @@
   z-index: 1;
   width: 1rem;
   height: 1rem;
-  border: 3px solid var(--red);
+  border: 3px solid var(--accent);
   border-radius: 50%;
   background: var(--bg);
 }
 
 .line > li[data-now]::before {
-  background: var(--red);
-  box-shadow: 0 0 0 5px rgb(194 37 56 / 0.2);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px rgb(245 196 106 / 0.2);
 }
 
 .line > li::after {
@@ -151,7 +220,7 @@
   bottom: -0.4rem;
   left: calc(0.5rem - 1.5px);
   width: 3px;
-  background: var(--red);
+  background: var(--accent);
 }
 
 .line > li:last-child {
@@ -201,9 +270,10 @@
 }
 
 .contact h2 {
-  max-width: 15ch;
-  font-size: clamp(2.6rem, min(5.5vw, 10.2svh), 6rem);
-  line-height: 0.92;
+  max-width: 17ch;
+  font-size: clamp(2.2rem, min(4.6vw, 9svh), 5rem);
+  line-height: 0.98;
+  color: var(--starlight);
 }
 
 .contact .email {
@@ -217,7 +287,7 @@
 .email a {
   font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
   font-weight: 600;
-  text-decoration-color: var(--sun);
+  text-decoration-color: var(--star-gold);
   text-decoration-thickness: 2px;
 }
 
@@ -227,8 +297,11 @@
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding: 0.75rem 1.1rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
   border-radius: 16px;
-  background: rgb(42 19 48 / 0.88);
+  background: rgb(14 16 28 / 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .footer div {
@@ -237,22 +310,30 @@
   gap: 0.4rem 1.4rem;
 }
 
-/* ---------- Narrow screens: the place above, the sign below ---------- */
+/* ---------- Narrow screens ---------- */
 @media (max-width: 760px) {
-  .intro h1 {
-    font-size: 24vw;
-  }
-}
-
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .flow {
-    padding: 50svh 0.75rem 12svh;
-  }
-  .floor {
-    align-items: flex-end;
-    padding: 0 0.75rem 0.75rem;
+    padding: 10svh 0.75rem 8svh;
   }
   .rules {
     grid-template-columns: minmax(0, 1fr);
   }
+  .portrait {
+    margin-inline: auto;
+  }
+}
+
+.now {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.3rem 0.6rem 0.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1a1206;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  vertical-align: 0.3em;
 }

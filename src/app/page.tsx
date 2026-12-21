@@ -1,9 +1,10 @@
 import { Header } from "@/components/Header";
-import { Projects } from "@/components/Projects";
-import { About, Approach, Contact, Experience, Intro, Stack } from "@/components/Stops";
+import { Hero } from "@/components/Hero";
+import { Work } from "@/components/Work";
+import { About, Approach, Contact, Experience, Stack } from "@/components/Stops";
 import { Certificates } from "@/components/Certificates";
 import { Glide } from "@/components/Glide";
-import { World } from "@/components/World";
+import { Universe } from "@/components/Universe";
 import { person } from "@/content/profile";
 
 const jsonLd = {
@@ -21,11 +22,11 @@ export default function Home() {
   return (
     <>
       <Header />
-      <World />
+      <Universe />
       <Glide />
       <main id="main">
-        <Intro />
-        <Projects />
+        <Hero />
+        <Work />
         <About />
         <Stack />
         <Approach />
