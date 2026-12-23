@@ -271,7 +271,7 @@ export const caseStudies: CaseStudy[] = [
       },
     },
     metrics: [
-      { value: "154", label: "Seats in the 3D cinema" },
+      { value: "212", label: "Seats in the 3D cinema" },
       { value: "8", label: "Pages, each loaded on demand" },
       { value: "0", label: "API keys in the browser" },
     ],
@@ -306,10 +306,10 @@ export const caseStudies: CaseStudy[] = [
         caption: "Real reviews from TMDB users on every film, newest first.",
       },
       detail: {
-        src: "/images/work/negmcinema-seats-desktop.jpg",
-        width: 2880,
-        height: 1800,
-        alt: "NegmCinema 3D seat preview: the view of the screen from row C, seat 11, between red velvet curtains under gold bulbs, next to a panel saying Fully immersed, 57 degrees of screen width, 9 degrees off centre, 10.4 metres to the screen",
+        src: "/images/work/negmcinema-dark-cinema-desktop.jpg",
+        width: 2160,
+        height: 1161,
+        alt: "NegmCinema 3D cinema from row G, seat 9: a film still glowing on a wide curved screen in a dark room with wood slat walls, a starlit ceiling and red seat backs in front, next to a panel saying Fully immersed, 57 degrees of screen width, 1 degree off centre, 13.2 metres to the screen",
         caption: "Pick a seat and the camera takes you there, with how big and how straight-on the screen will look.",
       },
     },
